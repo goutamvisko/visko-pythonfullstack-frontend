@@ -9,7 +9,7 @@ function App() {
   return (
     <>
       <ToastContainer />
-      <GradientCursor />
+      {/* <GradientCursor /> */}
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<PublicRoute />}>

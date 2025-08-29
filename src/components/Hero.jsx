@@ -1,202 +1,191 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { FaNodeJs, FaDownload } from "react-icons/fa";
-import {
-  SiNextdotjs,
-  SiFirebase,
-  SiMongodb,
-  SiTailwindcss,
-  SiReact,
-  SiLaravel,
-} from "react-icons/si";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay } from "swiper/modules";
+import img from "../assets/img/shivanshu.jpeg";
 
-// Swiper styles
+import {
+  SiPython,
+  SiDjango,
+  SiFastapi,
+  SiFlask,
+  SiReact,
+  SiHtml5,
+  SiCss3,
+  SiJavascript,
+  SiTailwindcss,
+  SiPostgresql,
+  SiMongodb,
+  SiMysql,
+  SiDocker,
+  SiGit,
+  SiGithub,
+  SiVercel,
+  SiAwslambda,
+} from "react-icons/si";
 import "swiper/css";
-import "swiper/css/autoplay";
 
-const profileImageUrl =
-  "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=774&q=80";
+const techIcons = [
+  { icon: <SiPython size={28} />, name: "Python" },
+  { icon: <SiDjango size={28} />, name: "Django" },
+  { icon: <SiFastapi size={28} />, name: "FastAPI" },
+  { icon: <SiFlask size={28} />, name: "Flask" },
+  { icon: <SiReact size={28} />, name: "React" },
+  { icon: <SiHtml5 size={28} />, name: "HTML5" },
+  { icon: <SiCss3 size={28} />, name: "CSS3" },
+  { icon: <SiJavascript size={28} />, name: "JavaScript" },
+  { icon: <SiTailwindcss size={28} />, name: "TailwindCSS" },
+  { icon: <SiPostgresql size={28} />, name: "PostgreSQL" },
+  { icon: <SiMongodb size={28} />, name: "MongoDB" },
+  { icon: <SiMysql size={28} />, name: "MySQL" },
+  { icon: <SiDocker size={28} />, name: "Docker" },
+  { icon: <SiGit size={28} />, name: "Git" },
+  { icon: <SiGithub size={28} />, name: "GitHub" },
+  { icon: <SiVercel size={28} />, name: "Vercel" },
+  { icon: <SiAwslambda size={28} />, name: "AWS" },
+];
 
 const Hero = () => {
   const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: { staggerChildren: 0.2, delayChildren: 0.3 },
-    },
-  };
-
-  const itemVariants = {
     hidden: { opacity: 0, y: 30 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { type: "spring", stiffness: 100 },
-    },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.7 } },
   };
-
+  const itemVariants = {
+    hidden: { opacity: 0, y: 20 },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.6 } },
+  };
   const imageVariants = {
-    hidden: { opacity: 0, scale: 0.8 },
-    visible: {
-      opacity: 1,
-      scale: 1,
-      transition: {
-        type: "spring",
-        stiffness: 120,
-        damping: 10,
-        delay: 0.5,
-      },
-    },
     floating: {
-      y: ["-8px", "8px"],
-      transition: {
-        duration: 3,
-        repeat: Infinity,
-        repeatType: "reverse",
-        ease: "easeInOut",
-      },
+      y: [0, -12, 0],
+      transition: { duration: 4, repeat: Infinity, ease: "easeInOut" },
     },
   };
 
-  const techIcons = [
-    { icon: <FaNodeJs size={28} />, name: "Node.js" },
-    { icon: <SiTailwindcss size={28} />, name: "Tailwind" },
-    { icon: <SiNextdotjs size={28} />, name: "Next.js" },
-    { icon: <SiFirebase size={28} />, name: "Firebase" },
-    { icon: <SiMongodb size={28} />, name: "MongoDB" },
-    { icon: <SiReact size={28} />, name: "React" },
-    { icon: <SiLaravel size={28} />, name: "Laravel" },
-    { icon: <FaNodeJs size={28} />, name: "Node.js" },
-    { icon: <SiTailwindcss size={28} />, name: "Tailwind" },
-    { icon: <SiNextdotjs size={28} />, name: "Next.js" },
-    { icon: <SiFirebase size={28} />, name: "Firebase" },
-  ];
+return (
+  <section className="relative bg-gradient-to-br from-gray-900 via-black to-gray-800 text-white overflow-hidden py-25 lg:py-32">
+    {/* Background grid */}
+    <div className="absolute inset-0 bg-[url('/grid.svg')] opacity-10"></div>
 
-  return (
-    <motion.section
-      className="bg-[#121212] font-sans text-white min-h-screen flex items-center"
-      variants={containerVariants}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, amount: 0.1 }}
-    >
-      {/* Clip Path for Blob Shape */}
-      <svg width="0" height="0" className="absolute">
-        <defs>
-          <clipPath id="blobClip" clipPathUnits="objectBoundingBox">
-            <path d="M0.776,0.852 C0.721,0.963,0.598,1,0.5,1 C0.402,1,0.279,0.963,0.224,0.852 C0.14,0.681,0.02,0.598,0.005,0.5 C-0.01,0.402,0.061,0.24,0.148,0.148 C0.235,0.056,0.402,0,0.5,0 C0.598,0,0.765,0.056,0.852,0.148 C0.939,0.24,1.01,0.402,0.995,0.5 C0.98,0.598,0.86,0.681,0.776,0.852 Z" />
-          </clipPath>
-        </defs>
-      </svg>
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-5 lg:py-5 mt-20">
-        <div className="grid grid-cols-1 lg:grid-cols-5 gap-12 lg:gap-16 items-center">
-          {/* Text Section */}
-          <div className="lg:col-span-3 text-center lg:text-left">
-            <motion.p
-              className="mb-3 text-gray-400 font-mono text-sm sm:text-base"
-              variants={itemVariants}
-            >
-              <span className="text-purple-400">&lt;p&gt;</span> Hey, I'm Goutam{" "}
-              <span className="text-purple-400">&lt;/p&gt;</span>
-            </motion.p>
-
-            <motion.h1
-              className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-extrabold leading-tight mb-6"
-              variants={itemVariants}
-            >
-              Creative Python & AI/ML
-              <span className="text-gradient"> Developer</span>
-            </motion.h1>
-
-            <motion.p
-              className="mb-8 text-gray-400 max-w-xl mx-auto lg:mx-0 text-base sm:text-lg"
-              variants={itemVariants}
-            >
-              I build elegant, responsive, and high-performance web applications
-              from concept to launch.
-            </motion.p>
-
-            <motion.div variants={itemVariants}>
-              <a
-                href="#download-cv"
-                className="inline-flex items-center text-white font-semibold px-6 sm:px-8 py-3 sm:py-4 transition-all duration-300 rounded-lg group animate-gradient-border text-sm sm:text-base"
-              >
-                <FaDownload className="mr-3 transition-transform group-hover:-translate-y-0.5" />
-                <span>[ Download my CV ]</span>
-              </a>
-            </motion.div>
-          </div>
-
-          {/* Image Section */}
-          <motion.div
-            className="lg:col-span-2 w-full max-w-xs sm:max-w-sm mx-auto lg:max-w-md"
-            variants={imageVariants}
-            animate="floating"
-          >
-            <motion.div
-              className="relative w-full h-64 sm:h-80 lg:h-96"
-              style={{ clipPath: "url(#blobClip)" }}
-              whileHover={{ scale: 1.05 }}
-              transition={{ type: "spring", stiffness: 300 }}
-            >
-              <img
-                src={profileImageUrl}
-                alt="Goutam - Full Stack Developer"
-                className="w-full h-full object-cover"
-              />
-              <div className="absolute inset-0 bg-indigo-500/20 mix-blend-color"></div>
-            </motion.div>
-          </motion.div>
-        </div>
-
-        {/* Tech Slider */}
-        {/* Tech Slider */}
-        <motion.div
-          className="mt-16 sm:mt-20 lg:mt-28 flex justify-center"
+    <div className="w-full  mx-auto px-6 lg:px-40 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center relative z-10">
+      {/* Text Side */}
+      <motion.div
+        className="space-y-8 text-center lg:text-left"
+        variants={containerVariants}
+        initial="hidden"
+        animate="visible"
+      >
+        <motion.h1
+          className="text-4xl sm:text-4xl lg:text-7xl font-extrabold leading-tight font-montserrat bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 text-transparent bg-clip-text"
           variants={itemVariants}
         >
-          <div className="w-full max-w-xs sm:max-w-md md:max-w-lg lg:max-w-4xl">
-            <motion.p
-              className="font-mono text-purple-400 mb-3 text-center"
-              variants={itemVariants}
-            >
-              [ My Tech Stack ]
-            </motion.p>
-            <Swiper
-              modules={[Autoplay]}
-              loop={true}
-              autoplay={{ delay: 2000, disableOnInteraction: false }}
-              breakpoints={{
-                320: { slidesPerView: 3, spaceBetween: 12 },
-                480: { slidesPerView: 4, spaceBetween: 16 },
-                640: { slidesPerView: 5, spaceBetween: 20 },
-                768: { slidesPerView: 6, spaceBetween: 20 },
-                1024: { slidesPerView: 7, spaceBetween: 24 },
-              }}
-              className="opacity-90"
-            >
-              {techIcons.map((tech, index) => (
-                <SwiperSlide key={index}>
-                  <motion.div
-                    className="flex items-center justify-center p-4 rounded-2xl bg-white/5 w-20 sm:w-24 md:w-28 lg:w-32"
-                    whileHover={{
-                      scale: 1.1,
-                      backgroundColor: "rgba(255,255,255,0.1)",
-                    }}
-                  >
-                    {tech.icon}
-                  </motion.div>
-                </SwiperSlide>
-              ))}
-            </Swiper>
-          </div>
+          Python Full-Stack Developer
+        </motion.h1>
+
+        <motion.p
+          className="text-gray-300  text-base sm:text-lg  leading-lrelaxed"
+          variants={itemVariants}
+        >
+          I build scalable, secure, and high-performance applications using 
+          <span className="text-blue-400"> Python</span>, 
+          <span className="text-green-400"> Django</span>, 
+          <span className="text-yellow-400"> FastAPI</span>, and modern 
+          frontend frameworks. <br />
+          I specialize in designing robust REST APIs, integrating databases, 
+          and implementing clean, maintainable architectures. <br />
+          With hands-on cloud deployment and CI/CD pipelines,
+          I deliver solutions that scale smoothly from startup MVPs to 
+          enterprise systems.
+          I integrate AI/ML models into applications to enable intelligent decision-making, 
+          predictive analytics, natural language processing, and automation—helping businesses 
+          unlock data-driven insights and smarter workflows.
+        </motion.p>
+
+        <motion.div
+          className="flex flex-wrap justify-center lg:justify-start gap-4"
+          variants={itemVariants}
+        >
+          <a
+            href="#projects"
+            className="px-6 py-3 rounded-xl bg-gradient-to-r from-blue-500 to-purple-500 hover:scale-105 transition-transform"
+          >
+            View Projects
+          </a>
+          <a
+            href="#contact"
+            className="px-6 py-3 rounded-xl bg-gray-800 hover:bg-gray-700 border border-gray-700 hover:scale-105 transition-transform"
+          >
+            Contact Me
+          </a>
+          <a
+            href="/resume.pdf"
+            target="_blank"
+            className="px-6 py-3 rounded-xl bg-gradient-to-r from-green-500 to-teal-500 hover:scale-105 transition-transform"
+          >
+            Download Resume
+          </a>
         </motion.div>
-      </div>
-    </motion.section>
-  );
+      </motion.div>
+
+      {/* Image Side */}
+      <motion.div
+        className="relative w-64 h-64 sm:w-80 sm:h-80 lg:w-[720px] lg:h-[620px] mx-auto flex items-center justify-center"
+        variants={imageVariants}
+        animate="floating"
+      >
+        {/* Gradient Glow */}
+        <div className="absolute inset-0 bg-gradient-to-tr from-blue-500 via-purple-500 to-pink-500 rounded-[40%] blur-3xl opacity-50"></div>
+
+        {/* Profile Image with clip-path */}
+        <motion.img
+          src={img}
+          alt="Profile"
+          className="relative w-full h-full object-cover shadow-2xl border-4 border-gray-700"
+          initial={{
+            clipPath:
+              "polygon(50% 0%, 90% 20%, 100% 60%, 70% 100%, 30% 100%, 0 60%, 10% 20%)",
+          }}
+          animate={{
+            clipPath: "polygon(20% 0%, 100% 10%, 80% 100%, 0% 90%)",
+          }}
+          transition={{
+            duration: 4,
+            repeat: Infinity,
+            repeatType: "reverse",
+            ease: "easeInOut",
+          }}
+        />
+      </motion.div>
+    </div>
+
+    {/* Skills Slider */}
+    <div className="w-full max-w-4xl mx-auto px-6 mt-8">
+      <Swiper
+        modules={[Autoplay]}
+        spaceBetween={24}
+        slidesPerView={2}
+        breakpoints={{
+          480: { slidesPerView: 3 },
+          640: { slidesPerView: 4 },
+          768: { slidesPerView: 5 },
+          1024: { slidesPerView: 6 },
+          1280: { slidesPerView: 8 },
+        }}
+        autoplay={{ delay: 2000, disableOnInteraction: false }}
+        loop
+      >
+        {techIcons.map((tech, index) => (
+          <SwiperSlide key={index}>
+            <div className="flex flex-col items-center justify-center space-y-2 p-4 rounded-xl bg-gray-800 hover:bg-gray-700 transition-colors">
+              <div className="text-3xl text-blue-400">{tech.icon}</div>
+              <p className="text-xs sm:text-sm text-gray-300">{tech.name}</p>
+            </div>
+          </SwiperSlide>
+        ))}
+      </Swiper>
+    </div>
+  </section>
+);
+
 };
 
 export default Hero;

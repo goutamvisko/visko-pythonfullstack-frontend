@@ -1,149 +1,167 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import React from "react";
+import { motion } from "framer-motion";
 import {
   LayoutTemplate,
   Database,
   CloudCog,
   GaugeCircle,
   ShoppingCart,
-  Bot
-} from 'lucide-react';
+  Bot,
+} from "lucide-react";
 
-// Service data with updated, concise descriptions
 const servicesData = [
   {
-    icon: <LayoutTemplate size={32} />,
-    title: 'Web & App Development',
-    description: 'Building responsive, high-performance applications with modern frameworks like React and Next.js.',
+    icon: <LayoutTemplate size={42} />,
+    title: "Web & App Development",
+    description:
+      "Building modern, scalable, and responsive web apps with Django, React, and Next.js.",
   },
   {
-    icon: <Database size={32} />,
-    title: 'Database Management',
-    description: 'Designing and managing robust SQL & NoSQL databases for optimal data storage and retrieval.',
+    icon: <Database size={42} />,
+    title: "Database Management",
+    description:
+      "Designing secure, high-performance SQL & NoSQL databases for mission-critical apps.",
   },
   {
-    icon: <CloudCog size={32} />,
-    title: 'API Development',
-    description: 'Creating secure, scalable, and well-documented RESTful APIs to power your applications.',
+    icon: <CloudCog size={42} />,
+    title: "API Development",
+    description:
+      "Creating robust REST & GraphQL APIs using Django REST Framework and FastAPI.",
   },
   {
-    icon: <GaugeCircle size={32} />,
-    title: 'Performance Optimization',
-    description: 'Improving application speed and efficiency to deliver a seamless and fast user experience.',
+    icon: <GaugeCircle size={42} />,
+    title: "Performance Optimization",
+    description:
+      "Fine-tuning apps for blazing-fast speed, scalability, and efficient resource usage.",
   },
   {
-    icon: <ShoppingCart size={32} />,
-    title: 'E-commerce Solutions',
-    description: 'Developing end-to-end e-commerce platforms with secure payment gateway integrations.',
+    icon: <ShoppingCart size={42} />,
+    title: "E-commerce Solutions",
+    description:
+      "Developing secure and seamless e-commerce platforms with payment integrations.",
   },
   {
-    icon: <Bot size={32} />,
-    title: 'AI Integration',
-    description: 'Leveraging AI and machine learning to build smarter, automated, and more intuitive applications.',
-  }
+    icon: <Bot size={42} />,
+    title: "AI & Automation",
+    description:
+      "Integrating AI-powered chatbots, recommendations, and workflow automation tools.",
+  },
 ];
 
-// Reusable ServiceCard component with interactive glow effect
-const ServiceCard = ({ icon, title, description, variants }) => {
-  return (
-    <motion.div
-      variants={variants}
-      className="group relative p-6 rounded-2xl bg-white/5 border border-white/10 overflow-hidden"
-    >
-      {/* The glowing effect div */}
-      <div
-        className="absolute inset-0 bg-gradient-to-r from-purple-600 to-pink-600 opacity-0 group-hover:opacity-20 transition-opacity duration-500"
-        style={{
-          maskImage: 'radial-gradient(400px at 50% 50%, white, transparent)',
-          WebkitMaskImage: 'radial-gradient(400px at 50% 50%, white, transparent)',
-        }}
-      ></div>
-      
-      <div className="relative z-10">
-        <div className="text-purple-400 mb-4">{icon}</div>
-        <h3 className="text-xl font-bold text-white mb-3">{title}</h3>
-        <p className="text-gray-400 leading-relaxed text-sm">{description}</p>
-      </div>
-    </motion.div>
-  );
-};
-
 export default function Services({ id }) {
-  // Animation variants for the main section and cards
-  const sectionVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1,
-      },
-    },
-  };
-
-  const cardVariants = {
-    hidden: { opacity: 0, y: 50 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: 'easeOut' } },
-  };
-
   return (
-    <section id={id} className="bg-[#121212] font-sans text-white py-20 md:py-28">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Header */}
+    <section
+      id={id}
+      className="relative font-sans text-white py-24 px-6 overflow-hidden 
+                 bg-gradient-to-br from-gray-900 via-black to-gray-900"
+    >
+      {/* 🌌 Animated Gradient Blobs Background */}
+      <div className="absolute inset-0 -z-10">
+        <div className="absolute w-72 h-72 bg-pink-500/30 rounded-full blur-3xl top-20 left-10 animate-pulse" />
+        <div className="absolute w-96 h-96 bg-purple-500/30 rounded-full blur-3xl bottom-20 right-20 animate-spin-slow" />
+        <div className="absolute w-80 h-80 bg-blue-500/20 rounded-full blur-3xl bottom-40 left-40 animate-pulse-slow" />
+      </div>
+
+      <div className="max-w-7xl mx-auto">
+        {/* Section Heading */}
         <motion.div
-          className="text-center mb-16"
-          initial={{ opacity: 0, y: -30 }}
+          className="text-center mb-20"
+          initial={{ opacity: 0, y: -40 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
-          viewport={{ once: true, amount: 0.5 }}
+          viewport={{ once: true }}
         >
-          <p className="font-mono text-purple-400 mb-2">[ My Expertise ]</p>
-          <h2 className="text-4xl sm:text-5xl font-extrabold">
-            Services I <span className="text-gradient">Provide</span>
+          <p className="font-mono tracking-widest uppercase mb-3 
+                         bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 
+                         text-transparent bg-clip-text text-lg">
+            [ My Expertise ]
+          </p>
+          <h2 className="text-4xl sm:text-5xl font-extrabold leading-tight">
+            What I{" "}
+            <span className="bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
+              Do Best
+            </span>
           </h2>
+          <p className="text-gray-300 mt-4 max-w-2xl mx-auto text-lg leading-relaxed">
+            Delivering Python-powered full-stack solutions with a focus on scalability, 
+            security, and innovative design to accelerate your digital journey.
+          </p>
         </motion.div>
 
         {/* Services Grid */}
-        <motion.div
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
-          variants={sectionVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.1 }}
-        >
-          {servicesData.map((service, index) => (
-            <ServiceCard
-              key={index}
-              icon={service.icon}
-              title={service.title}
-              description={service.description}
-              variants={cardVariants}
-            />
-          ))}
-        </motion.div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10">
+          {servicesData.map((service, i) => (
+            <motion.div
+              key={i}
+              initial={{ opacity: 0, y: 60 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: i * 0.15 }}
+              viewport={{ once: true }}
+              className="relative group p-8 rounded-3xl 
+                         bg-white/5 backdrop-blur-xl border border-white/10 
+                         shadow-lg hover:shadow-pink-500/40 
+                         hover:-translate-y-2 transition-all duration-500"
+            >
+              {/* Icon */}
+              <div
+                className="w-16 h-16 flex items-center justify-center 
+                           rounded-2xl mb-6
+                           bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 
+                           text-white group-hover:scale-110 transition-transform"
+              >
+                {service.icon}
+              </div>
 
-        {/* Footer Call to Action */}
+              {/* Title */}
+              <h3 className="text-2xl font-bold mb-4 text-white group-hover:text-pink-300 transition-colors">
+                {service.title}
+              </h3>
+
+              {/* Description */}
+              <p className="text-gray-300 leading-relaxed text-base">
+                {service.description}
+              </p>
+            </motion.div>
+          ))}
+        </div>
+
+        {/* CTA */}
         <motion.div
           className="text-center mt-20"
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
-          transition={{ duration: 1, delay: 0.5 }}
+          transition={{ duration: 1, delay: 0.3 }}
           viewport={{ once: true }}
         >
-          <p className="text-gray-400 text-lg mb-6">
-            Have a project in mind? Let's turn your idea into reality.
+          <p className="text-gray-300 text-lg mb-6">
+            Have a project in mind? Let’s bring it to reality 🚀
           </p>
           <a
             href="#contact"
-            className="inline-block text-white font-semibold px-8 py-4 rounded-lg group animate-gradient-border"
+            className="inline-block px-10 py-4 rounded-xl font-semibold
+                       bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400
+                       text-white shadow-lg hover:shadow-pink-500/40 
+                       transition-all duration-300"
           >
-            <span className="transition-all duration-300 group-hover:tracking-wider">
-              Let's Talk →
-            </span>
+            Let’s Talk →
           </a>
         </motion.div>
-
       </div>
     </section>
   );
 }
+
+// 🎨 Extra Animations (slow spin & pulse)
+const styles = `
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.animate-spin-slow {
+  animation: spin-slow 20s linear infinite;
+}
+.animate-pulse-slow {
+  animation: pulse 6s ease-in-out infinite;
+}
+`;
+document.head.insertAdjacentHTML("beforeend", `<style>${styles}</style>`);
