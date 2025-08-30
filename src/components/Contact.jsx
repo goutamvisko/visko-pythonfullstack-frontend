@@ -7,17 +7,17 @@ const contactInfo = [
   {
     icon: <Phone size={22} />,
     title: "Phone Number",
-    detail: "+1-234-567-8901",
+    detail: "+91 9981895146",
   },
   {
     icon: <Mail size={22} />,
     title: "Email Address",
-    detail: "contact@shivanshu.dev",
+    detail: "shivsnfsd1020@gmail.com",
   },
   {
     icon: <MapPin size={22} />,
     title: "Address",
-    detail: "0811 Erdman Prairie, Joaville CA",
+    detail: "India",
   },
 ];
 

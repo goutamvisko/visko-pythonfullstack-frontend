@@ -24,13 +24,13 @@ const timelineData = [
     description:
       "Explored AWS, Docker, and Kubernetes to design microservice-based systems for high availability.",
   },
-  {
-    type: "education",
-    year: "2016-2017",
-    title: "12th From MP Board",
-    description:
-      "Completed my 12th from MP Board examinations in Physics, Chemistry, Mathematics, and English.",
-  },
+  // {
+  //   type: "education",
+  //   year: "2016-2017",
+  //   title: "12th From MP Board",
+  //   description:
+  //     "Completed my 12th from MP Board examinations in Physics, Chemistry, Mathematics, and English.",
+  // },
   {
     type: "research",
     year: "2019-2020",
@@ -38,13 +38,13 @@ const timelineData = [
     description:
       "Developed recommendation models to enhance personalization in Python using TensorFlow & Scikit-learn.",
   },
-  {
-    type: "education",
-    year: "2014-2015",
-    title: "10th From MP Board",
-    description:
-      "Completed my 10th from MP Board Bhopal.",
-  },
+  // {
+  //   type: "education",
+  //   year: "2014-2015",
+  //   title: "10th From MP Board",
+  //   description:
+  //     "Completed my 10th from MP Board Bhopal.",
+  // },
 ];
 
 const TimelineItem = ({ item, index }) => {

@@ -11,7 +11,7 @@ const socialIcons = [
   },
   {
     name: "LinkedIn",
-    href: "https://linkedin.com/",
+    href: "https://www.linkedin.com/in/shivan-kumar-734422380/",
     icon: <FaLinkedin className="text-2xl" />,
   },
   {
@@ -93,7 +93,7 @@ export default function Footer() {
             variants={itemVariants}
           >
             <p className="text-gray-400 text-sm md:text-base font-mono order-2 md:order-1 mt-6 md:mt-0">
-              &copy; {new Date().getFullYear()} Shivanshu.dev | Crafted with ❤️
+              &copy; {new Date().getFullYear()} Shivan.dev | Crafted with ❤️
             </p>
           </motion.div>
         </motion.div>

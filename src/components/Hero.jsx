@@ -24,7 +24,7 @@ import {
   SiAwslambda,
 } from "react-icons/si";
 import "swiper/css";
-
+import ShivanDev_cv from "../assets/img/ShivanDev_cv.pdf";
 const techIcons = [
   { icon: <SiPython size={28} />, name: "Python" },
   { icon: <SiDjango size={28} />, name: "Django" },
@@ -117,7 +117,7 @@ return (
             Contact Me
           </a>
           <a
-            href="/resume.pdf"
+            href={ShivanDev_cv}
             target="_blank"
             className="px-6 py-3 rounded-xl bg-gradient-to-r from-green-500 to-teal-500 hover:scale-105 transition-transform"
           >
