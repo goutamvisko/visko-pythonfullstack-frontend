@@ -54,7 +54,7 @@ const Navbar = () => {
             <div className="flex items-center gap-2">
               <FaCode className="text-teal-400 text-xl" />
               <span className="text-1xl md:text-2xl  font-bold bg-gradient-to-r from-teal-400 to-blue-500 text-transparent bg-clip-text">
-                Shivan.dev
+                Shivanshu Dwivedi.dev
               </span>
             </div>
           </div>

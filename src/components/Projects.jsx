@@ -71,7 +71,26 @@ const projects = [
     github: "#",
     image: "https://placehold.co/800x600/0f172a/c084fc?text=ATS+Prediction",
   },
+  {
+    title: "Dance Academy Platform – Sitent Web & Graphics Design",
+    description:
+      "Built a web-based platform with Admin, Student, and Visitor modules to manage batches, courses, and enrolments. Included a responsive gallery for visitors.",
+    technologies: ["Django", "Python", "HTML", "CSS", "JavaScript", "MySQL", "Bootstrap"],
+    liveDemo: "#",
+    github: "#",
+    image: "https://placehold.co/800x600/0f172a/2563eb?text=Dance+Academy",
+  },
+  {
+    title: "Notes Sharing System – Sitent Web & Graphics Design",
+    description:
+      "Developed a role-based access platform for uploading, sharing, and downloading notes with public/private controls and optimized query performance.",
+    technologies: ["Django", "Python", "HTML", "CSS", "JavaScript", "MySQL", "Bootstrap"],
+    liveDemo: "#",
+    github: "#",
+    image: "https://placehold.co/800x600/0f172a/9333ea?text=Notes+Sharing",
+  },
 ];
+
 
 
 export default function Projects({ id }) {
